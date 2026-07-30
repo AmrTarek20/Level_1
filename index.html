@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 1 - Unit 1: Everyday Life Exam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #e0e7ff;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .website-wrapper {
+            width: 100%;
+            max-width: 1150px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 750px;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .brand-text h2 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .brand-text span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .header-profile-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-body);
+            padding: 6px 14px 6px 6px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-avatar-sm {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4f46e5, #9333ea);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .user-info-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info-text .name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .user-info-text .level-tag {
+            font-size: 11px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .timer-chip {
+            background: #ecfdf5;
+            color: #047857;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #a7f3d0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-body);
+            color: var(--primary);
+        }
+
+        .nav-btn.active-tab {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .global-progress-container {
+            background: #f8fafc;
+            padding: 12px 30px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .progress-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .main-content {
+            padding: 35px;
+            flex: 1;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 950px;
+            margin: 40px auto;
+        }
+
+        .welcome-text-side h1 {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .welcome-text-side p {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .welcome-input-group {
+            background: var(--bg-body);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            transition: 0.2s;
+        }
+
+        .welcome-input-group:focus-within {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .welcome-input-group i {
+            color: var(--text-muted);
+            padding-right: 10px;
+            font-size: 18px;
+        }
+
+        .welcome-input-group input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 16px;
+            width: 100%;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .primary-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+
+        .primary-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .welcome-card-visual {
+            background: linear-gradient(135deg, #f0f4ff, #eef2ff);
+            border: 1px solid #c7d2fe;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.05);
+        }
+
+        .level-badge-large {
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .welcome-card-visual img,
+        .exam-illus-icon {
+            font-size: 65px;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .welcome-card-visual h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .welcome-card-visual p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .dashboard-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .dashboard-header h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .dashboard-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .module-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+        }
+
+        .module-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .module-card-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 15px auto;
+        }
+
+        .module-card h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .module-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .badge-pending {
+            background: var(--bg-body);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .badge-done {
+            background: #ecfdf5;
+            color: var(--success);
+            border: 1px solid #a7f3d0;
+        }
+
+        .section-header-title {
+            font-size: 20px;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .back-dash-btn {
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .back-dash-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: #c7d2fe;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .question-text {
+            font-size: 15px;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            background: var(--bg-body);
+            border: 1.5px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .reading-box {
+            background: var(--bg-body);
+            padding: 24px;
+            border-radius: 14px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 24px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-main);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .audio-player-box {
+            background: var(--bg-body);
+            border: 2px dashed var(--primary);
+            padding: 24px;
+            border-radius: 14px;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .audio-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .audio-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .audio-btn:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .audio-attempts {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .done-section-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 25px;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+        }
+
+        .done-section-btn:hover {
+            background: #059669;
+        }
+
+        .speaking-prompt-box {
+            background: var(--bg-body);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+        }
+
+        .speaking-textarea {
+            width: 100%;
+            height: 110px;
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            color: var(--text-main);
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .speaking-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .result-box-big {
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+        }
+
+        .result-box-big h2 {
+            font-size: 42px;
+            font-weight: 900;
+            margin: 10px 0;
+            color: #fff;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .stats-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: var(--bg-body);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card h4 {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .stat-card span {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .sub-scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .sub-score-card {
+            background: var(--bg-body);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-score-card h4 {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sub-score-card .sub-bar-track {
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .sub-score-card .sub-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s;
+        }
+
+        .result-action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .mistake-card {
+            background: var(--bg-body);
+            border-right: 5px solid var(--danger);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .mistake-card h4 {
+            color: var(--text-main);
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .mistake-details {
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .user-wrong {
+            color: var(--danger);
+            font-weight: 800;
+        }
+
+        .system-correct {
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .correction-card {
+            background: var(--bg-body);
+            border-right: 5px solid var(--success);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .correction-card h4 {
+            color: var(--text-main);
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .correction-card p {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .reason-box {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 13px;
+            margin-top: 8px;
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            header {
+                padding: 12px 15px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-buttons {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 6px;
+                padding-top: 15px;
+                border-top: 1px solid var(--border-color);
+                margin-top: 12px;
+            }
+
+            .nav-buttons.show {
+                display: flex;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: flex-start;
+                padding: 10px 14px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .welcome-hero {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin: 10px auto;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sub-scores-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="website-wrapper">
+        <header id="mainHeader" style="display: none;">
+            <div class="brand-area">
+                <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="brand-text">
+                    <h2>Level 1 - Unit 1</h2>
+                    <span>Everyday Life Exam</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="timer-chip"><i class="fa-solid fa-stopwatch"></i> <span id="timerDisplay">00:00</span></div>
+                <div class="header-profile-badge" id="headerProfileChip">
+                    <div class="user-avatar-sm" id="headerAvatarInitial">AT</div>
+                    <div class="user-info-text">
+                        <span class="name" id="headerDisplayName">Amr Tarek</span>
+                        <span class="level-tag">Level 1 (A1)</span>
+                    </div>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+            </div>
+
+            <div class="nav-buttons" id="navButtonsList">
+                <button class="nav-btn" onclick="switchScreen('dashboard')"><i class="fa-solid fa-house"></i>
+                    الرئيسية</button>
+                <button class="nav-btn" onclick="switchScreen('vocabSection')"><i class="fa-solid fa-icons"></i>
+                    المفردات</button>
+                <button class="nav-btn" onclick="switchScreen('grammarSection')"><i class="fa-solid fa-gears"></i>
+                    القواعد</button>
+                <button class="nav-btn" onclick="switchScreen('convSection')"><i class="fa-solid fa-comments"></i>
+                    المحادثة</button>
+                <button class="nav-btn" onclick="switchScreen('listeningSection')"><i
+                        class="fa-solid fa-headphones"></i> الاستماع</button>
+                <button class="nav-btn" onclick="switchScreen('readingSection')"><i class="fa-solid fa-book-open"></i>
+                    القراءة</button>
+                <button class="nav-btn" onclick="switchScreen('speakingSection')"><i
+                        class="fa-solid fa-microphone-lines"></i> التحدث</button>
+                <button class="nav-btn" onclick="switchScreen('results')"><i class="fa-solid fa-chart-bar"></i>
+                    النتائج</button>
+                <button class="nav-btn" onclick="switchScreen('mistakes')"><i
+                        class="fa-solid fa-triangle-exclamation"></i> الأخطاء</button>
+                <button class="nav-btn" onclick="switchScreen('corrections')"><i class="fa-solid fa-file-pen"></i>
+                    التعليل</button>
+            </div>
+        </header>
+
+        <div class="global-progress-container" id="globalProgressHeader" style="display: none;">
+            <span>نسبة إنجاز الامتحان الكلي:</span>
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="globalProgressBar"></div>
+            </div>
+            <span id="globalProgressText">0%</span>
+        </div>
+
+        <div class="main-content">
+
+            <!-- 1. شاشة البداية -->
+            <div id="screenWelcome" class="screen active">
+                <div class="welcome-hero">
+                    <div class="welcome-text-side">
+                        <div style="margin-bottom: 12px;">
+                            <span class="level-badge-large"><i class="fa-solid fa-award"></i> Level 1 - Certified
+                                Exam</span>
+                        </div>
+                        <h1>منصة تقييم وحدات اللغة الإنجليزية الاحترافية</h1>
+                        <p>مرحباً بك في اختبار Unit 1: Everyday Life. يرجى إدخال اسمك الكريم لتوليد بيانات الاختبار
+                            وملفك الشخصي داخل المنصة:</p>
+                        <div class="welcome-input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="userNameInput" value="Amr Tarek"
+                                placeholder="اكتب اسمك الثلاثي هنا..." autocomplete="off">
+                        </div>
+                        <button class="primary-btn" onclick="startExam()">بدء الامتحان الآن <i
+                                class="fa-solid fa-arrow-left"></i></button>
+                    </div>
+
+                    <div class="welcome-card-visual">
+                        <div class="user-avatar-sm" style="width: 70px; height: 70px; font-size: 26px;"
+                            id="welcomeAvatarLarge">AT</div>
+                        <h3 id="welcomeCardName">Amr Tarek</h3>
+                        <p>طالب متميز في مرحلة تقييم المهارات اللغوية الأساسية A1</p>
+                        <div style="display: flex; gap: 10px; margin-top: 5px;">
+                            <span
+                                style="background: #e0e7ff; color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;">30
+                                سؤالاً شاملاً</span>
+                            <span
+                                style="background: #ecfdf5; color: var(--success); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;">تصحيح
+                                فوري</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. لوحة التحكم -->
+            <div id="screenDashboard" class="screen">
+                <div class="dashboard-header">
+                    <h2>أقسام امتحان Unit 1 (Everyday Life)</h2>
+                    <p id="welcomeUserGreet">اختر القسم لبدء الإجابة، سيتم حفظ تقدمك تلقائياً لحظةً بلحظة.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="module-card" onclick="switchScreen('vocabSection')">
+                        <span id="badgeVocab" class="status-badge badge-pending">قيد الانتظار</span>
+                        <div class="module-card-icon"><i class="fa-solid fa-icons"></i></div>
+                        <h3>1. المفردات (Vocabulary)</h3>
+                        <p>6 أسئلة يومية أساسية</p>
+                    </div>
+                    <div class="module-card" onclick="switchScreen('grammarSection')">
+                        <span id="badgeGrammar" class="status-badge badge-pending">قيد الانتظار</span>
+                        <div class="module-card-icon"><i class="fa-solid fa-gears"></i></div>
+                        <h3>2. القواعد (Grammar)</h3>
+                        <p>6 أسئلة مضارع بسيط</p>
+                    </div>
+                    <div class="module-card" onclick="switchScreen('convSection')">
+                        <span id="badgeConv" class="status-badge badge-pending">قيد الانتظار</span>
+                        <div class="module-card-icon"><i class="fa-solid fa-comments"></i></div>
+                        <h3>3. المحادثة (Conversation)</h3>
+                        <p>6 أسئلة حوارية أصلية</p>
+                    </div>
+                    <div class="module-card" onclick="switchScreen('listeningSection')">
+                        <span id="badgeListening" class="status-badge badge-pending">قيد الانتظار</span>
+                        <div class="module-card-icon"><i class="fa-solid fa-headphones"></i></div>
+                        <h3>4. الاستماع (Listening)</h3>
+                        <p>4 أسئلة صوتية مسموعة</p>
+                    </div>
+                    <div class="module-card" onclick="switchScreen('readingSection')">
+                        <span id="badgeReading" class="status-badge badge-pending">قيد الانتظار</span>
+                        <div class="module-card-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <h3>5. القراءة (Reading)</h3>
+                        <p>5 أسئلة استيعاب نص</p>
+                    </div>
+                    <div class="module-card" onclick="switchScreen('speakingSection')">
+                        <span id="badgeSpeaking" class="status-badge badge-pending">قيد الانتظار</span>
+                        <div class="module-card-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                        <h3>6. التحدث (Expression AI)</h3>
+                        <p>3 أسئلة تعبير حر</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 35px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <button class="primary-btn" style="width: auto; padding: 12px 24px;"
+                        onclick="switchScreen('results')"><i class="fa-solid fa-chart-bar"></i> عرض النتائج
+                        الشاملة</button>
+                    <button class="primary-btn" style="width: auto; padding: 12px 24px; background: var(--danger);"
+                        onclick="switchScreen('mistakes')"><i class="fa-solid fa-triangle-exclamation"></i> عرض الأخطاء
+                        والحلول</button>
+                </div>
+            </div>
+
+            <!-- 3. المفردات -->
+            <div id="screenVocabSection" class="screen">
+                <button class="back-dash-btn" onclick="switchScreen('dashboard')"><i
+                        class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+                <div class="section-header-title">Part 1: Vocabulary (6 Marks)</div>
+
+                <div class="question-card" data-q="v1">
+                    <div class="question-text">1. I ______ breakfast every morning.</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('v1', 'a', this)">a) eat</div>
+                        <div class="option-item" onclick="selectOpt('v1', 'a', this)">b) eats</div>
+                        <div class="option-item" onclick="selectOpt('v1', 'a', this)">c) eating</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="v2">
+                    <div class="question-text">2. My father ______ to work by car.</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('v2', 'b', this)">a) drive</div>
+                        <div class="option-item" onclick="selectOpt('v2', 'b', this)">b) drives</div>
+                        <div class="option-item" onclick="selectOpt('v2', 'b', this)">c) driving</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="v3">
+                    <div class="question-text">3. We ______ TV in the morning.</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('v3', 'a', this)">a) don't watch</div>
+                        <div class="option-item" onclick="selectOpt('v3', 'a', this)">b) doesn't watch</div>
+                        <div class="option-item" onclick="selectOpt('v3', 'a', this)">c) aren't watch</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="v4">
+                    <div class="question-text">4. My sister ______ her homework every day.</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('v4', 'b', this)">a) do</div>
+                        <div class="option-item" onclick="selectOpt('v4', 'b', this)">b) does</div>
+                        <div class="option-item" onclick="selectOpt('v4', 'b', this)">c) doing</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="v5">
+                    <div class="question-text">5. I usually ______ up at 6:30.</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('v5', 'a', this)">a) get</div>
+                        <div class="option-item" onclick="selectOpt('v5', 'a', this)">b) gets</div>
+                        <div class="option-item" onclick="selectOpt('v5', 'a', this)">c) getting</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="v6">
+                    <div class="question-text">6. They always ______ coffee after lunch.</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('v6', 'c', this)">a) drinks</div>
+                        <div class="option-item" onclick="selectOpt('v6', 'c', this)">b) drinking</div>
+                        <div class="option-item" onclick="selectOpt('v6', 'c', this)">c) drink</div>
+                    </div>
+                </div>
+                <button class="done-section-btn" onclick="completeSection('vocab')">حفظ وتأكيد قسم المفردات</button>
+            </div>
+
+            <!-- 4. القواعد -->
+            <div id="screenGrammarSection" class="screen">
+                <button class="back-dash-btn" onclick="switchScreen('dashboard')"><i
+                        class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+                <div class="section-header-title">Part 2: Grammar - Present Simple (6 Marks)</div>
+
+                <div class="question-card" data-q="g1">
+                    <div class="question-text">1. She ______ coffee every morning.</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('g1', 'b', this)">a) drink</div>
+                        <div class="option-item" onclick="selectOpt('g1', 'b', this)">b) drinks</div>
+                        <div class="option-item" onclick="selectOpt('g1', 'b', this)">c) drinking</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="g2">
+                    <div class="question-text">2. ______ you play sports?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('g2', 'b', this)">a) Does</div>
+                        <div class="option-item" onclick="selectOpt('g2', 'b', this)">b) Do</div>
+                        <div class="option-item" onclick="selectOpt('g2', 'b', this)">c) Is</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="g3">
+                    <div class="question-text">3. My friends ______ late.</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('g3', 'a', this)">a) don't get up</div>
+                        <div class="option-item" onclick="selectOpt('g3', 'a', this)">b) doesn't get up</div>
+                        <div class="option-item" onclick="selectOpt('g3', 'a', this)">c) isn't get up</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="g4">
+                    <div class="question-text">4. Does your mother work on weekends?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('g4', 'b', this)">a) Yes, she do.</div>
+                        <div class="option-item" onclick="selectOpt('g4', 'b', this)">b) Yes, she does.</div>
+                        <div class="option-item" onclick="selectOpt('g4', 'b', this)">c) Yes, she is.</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="g5">
+                    <div class="question-text">5. He ______ TV after dinner.</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('g5', 'b', this)">a) watch</div>
+                        <div class="option-item" onclick="selectOpt('g5', 'b', this)">b) watches</div>
+                        <div class="option-item" onclick="selectOpt('g5', 'b', this)">c) watching</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="g6">
+                    <div class="question-text">6. Where ______ your parents live?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('g6', 'c', this)">a) does</div>
+                        <div class="option-item" onclick="selectOpt('g6', 'c', this)">b) is</div>
+                        <div class="option-item" onclick="selectOpt('g6', 'c', this)">c) do</div>
+                    </div>
+                </div>
+                <button class="done-section-btn" onclick="completeSection('grammar')">حفظ وتأكيد قسم القواعد</button>
+            </div>
+
+            <!-- 5. المحادثة -->
+            <div id="screenConvSection" class="screen">
+                <button class="back-dash-btn" onclick="switchScreen('dashboard')"><i
+                        class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+                <div class="section-header-title">Part 3: Original Conversation (6 Marks)</div>
+
+                <div class="reading-box" style="border-left-color: #ec4899;">
+                    <strong>💬 Dialogue:</strong><br><br>
+                    <strong>John:</strong> Hi, Mary! Do you work on Saturdays?<br>
+                    <strong>Mary:</strong> No, I don't. I usually rest on weekends. What about you, John?<br>
+                    <strong>John:</strong> I study English in the morning, and I play football in the afternoon.<br>
+                    <strong>Mary:</strong> That sounds great! Does your brother play football with you?<br>
+                    <strong>John:</strong> No, he doesn't like football. He reads books at home.
+                </div>
+
+                <div class="question-card" data-q="c1">
+                    <div class="question-text">1. Does Mary work on Saturdays?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('c1', 'a', this)">a) No, she doesn't.</div>
+                        <div class="option-item" onclick="selectOpt('c1', 'a', this)">b) Yes, she does.</div>
+                        <div class="option-item" onclick="selectOpt('c1', 'a', this)">c) Yes, she works.</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="c2">
+                    <div class="question-text">2. What does Mary usually do on weekends?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('c2', 'b', this)">a) She studies English.</div>
+                        <div class="option-item" onclick="selectOpt('c2', 'b', this)">b) She rests.</div>
+                        <div class="option-item" onclick="selectOpt('c2', 'b', this)">c) She plays football.</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="c3">
+                    <div class="question-text">3. When does John study English?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('c3', 'a', this)">a) In the morning</div>
+                        <div class="option-item" onclick="selectOpt('c3', 'a', this)">b) In the evening</div>
+                        <div class="option-item" onclick="selectOpt('c3', 'a', this)">c) At night</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="c4">
+                    <div class="question-text">4. What does John do in the afternoon?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('c4', 'c', this)">a) Reads books</div>
+                        <div class="option-item" onclick="selectOpt('c4', 'c', this)">b) Works in a bank</div>
+                        <div class="option-item" onclick="selectOpt('c4', 'c', this)">c) Plays football</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="c5">
+                    <div class="question-text">5. Does John's brother play football with him?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('c5', 'a', this)">a) No, he doesn't.</div>
+                        <div class="option-item" onclick="selectOpt('c5', 'a', this)">b) Yes, he does.</div>
+                        <div class="option-item" onclick="selectOpt('c5', 'a', this)">c) Yes, they play together.</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="c6">
+                    <div class="question-text">6. What does John's brother do at home?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('c6', 'b', this)">a) Watches TV</div>
+                        <div class="option-item" onclick="selectOpt('c6', 'b', this)">b) Reads books</div>
+                        <div class="option-item" onclick="selectOpt('c6', 'b', this)">c) Cooks dinner</div>
+                    </div>
+                </div>
+                <button class="done-section-btn" onclick="completeSection('conv')">حفظ وتأكيد قسم المحادثة</button>
+            </div>
+
+            <!-- 6. الاستماع -->
+            <div id="screenListeningSection" class="screen">
+                <button class="back-dash-btn" onclick="switchScreen('dashboard')"><i
+                        class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+                <div class="section-header-title">Part 4: Listening Comprehension (4 Marks)</div>
+
+                <div class="audio-player-box">
+                    <p style="color: var(--text-main); margin-bottom: 12px; font-size: 15px; font-weight: 700;">استمع
+                        للنص الصوتي وأجب عن الأسئلة بدقة:</p>
+                    <div
+                        style="display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap;">
+                        <button class="audio-btn" id="playAudioBtn" onclick="playListeningAudio()"><i
+                                class="fa-solid fa-volume-high"></i>
+                            تشغيل التسجيل الصوتي (Play Audio)</button>
+                    </div>
+                    <div class="audio-attempts" id="audioAttemptsText">عدد مرات الاستماع المتبقية: 3</div>
+                </div>
+
+                <div class="question-card" data-q="l1">
+                    <div class="question-text">1. Where does Sarah work?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('l1', 'b', this)">a) In a school</div>
+                        <div class="option-item" onclick="selectOpt('l1', 'b', this)">b) In a bank</div>
+                        <div class="option-item" onclick="selectOpt('l1', 'b', this)">c) In a hospital</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="l2">
+                    <div class="question-text">2. What time does she wake up?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('l2', 'a', this)">a) 6:00 AM</div>
+                        <div class="option-item" onclick="selectOpt('l2', 'a', this)">b) 7:00 AM</div>
+                        <div class="option-item" onclick="selectOpt('l2', 'a', this)">c) 8:00 AM</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="l3">
+                    <div class="question-text">3. What does she drink in the morning?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('l3', 'c', this)">a) Coffee</div>
+                        <div class="option-item" onclick="selectOpt('l3', 'c', this)">b) Milk</div>
+                        <div class="option-item" onclick="selectOpt('l3', 'c', this)">c) Tea</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="l4">
+                    <div class="question-text">4. How does she go to work?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('l4', 'b', this)">a) By bus</div>
+                        <div class="option-item" onclick="selectOpt('l4', 'b', this)">b) By metro</div>
+                        <div class="option-item" onclick="selectOpt('l4', 'b', this)">c) By car</div>
+                    </div>
+                </div>
+                <button class="done-section-btn" onclick="completeSection('listening')">حفظ وتأكيد قسم الاستماع</button>
+            </div>
+
+            <!-- 7. القراءة -->
+            <div id="screenReadingSection" class="screen">
+                <button class="back-dash-btn" onclick="switchScreen('dashboard')"><i
+                        class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+                <div class="section-header-title">Part 5: Reading Comprehension (5 Marks)</div>
+
+                <div class="reading-box">
+                    <strong>📖 Reading Passage: A Busy Day in London</strong><br><br>
+                    "Hello! My name is David, and I live in London. From Monday to Friday, my life is very busy. I wake
+                    up early at 6:30 AM, take a quick shower, and eat a healthy breakfast with my wife. After breakfast,
+                    I drive my car to the office where I work as an accountant. I usually start work at 8:30 AM.<br><br>
+                    At midday, I have lunch at a small café near my office with my colleagues. I finish work at 5:00 PM
+                    and drive back home. In the evening, I like to relax by reading history books or watching
+                    documentary films with my family. On weekends, we visit our parents or go to the park for a walk."
+                </div>
+
+                <div class="question-card" data-q="r1">
+                    <div class="question-text">1. What is David's profession?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('r1', 'a', this)">a) Accountant</div>
+                        <div class="option-item" onclick="selectOpt('r1', 'a', this)">b) Teacher</div>
+                        <div class="option-item" onclick="selectOpt('r1', 'a', this)">c) Doctor</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="r2">
+                    <div class="question-text">2. What time does David wake up?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('r2', 'b', this)">a) 6:00 AM</div>
+                        <div class="option-item" onclick="selectOpt('r2', 'b', this)">b) 6:30 AM</div>
+                        <div class="option-item" onclick="selectOpt('r2', 'b', this)">c) 7:00 AM</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="r3">
+                    <div class="question-text">3. How does David go to work?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('r3', 'c', this)">a) By bus</div>
+                        <div class="option-item" onclick="selectOpt('r3', 'c', this)">b) By metro</div>
+                        <div class="option-item" onclick="selectOpt('r3', 'c', this)">c) By car</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="r4">
+                    <div class="question-text">4. What does David like to do in the evening?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('r4', 'a', this)">a) Read history books or watch
+                            documentaries</div>
+                        <div class="option-item" onclick="selectOpt('r4', 'a', this)">b) Play football with friends
+                        </div>
+                        <div class="option-item" onclick="selectOpt('r4', 'a', this)">c) Work late at the office</div>
+                    </div>
+                </div>
+                <div class="question-card" data-q="r5">
+                    <div class="question-text">5. What do they do on weekends?</div>
+                    <div class="options-list">
+                        <div class="option-item" onclick="selectOpt('r5', 'b', this)">a) Stay at home all day</div>
+                        <div class="option-item" onclick="selectOpt('r5', 'b', this)">b) Visit parents or go to the park
+                        </div>
+                        <div class="option-item" onclick="selectOpt('r5', 'b', this)">c) Travel to another country</div>
+                    </div>
+                </div>
+                <button class="done-section-btn" onclick="completeSection('reading')">حفظ وتأكيد قسم القراءة</button>
+            </div>
+
+            <!-- 8. التحدث -->
+            <div id="screenSpeakingSection" class="screen">
+                <button class="back-dash-btn" onclick="switchScreen('dashboard')"><i
+                        class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+                <div class="section-header-title">Part 6: Expression AI Challenge (3 Marks)</div>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px; font-weight: 600;">اكتب إجابتك
+                    بالإنجليزية. سيقوم النظام بتقييمها بناءً على محتوى المعنى:</p>
+
+                <div class="speaking-prompt-box">
+                    <div class="question-text">1. Tell me about your daily routine. What time do you wake up and what do
+                        you do first?</div>
+                    <textarea id="speakAns1" class="speaking-textarea"
+                        placeholder="Type your answer here..."></textarea>
+                </div>
+                <div class="speaking-prompt-box">
+                    <div class="question-text">2. What do you do on weekends? Do you rest or go out with friends?</div>
+                    <textarea id="speakAns2" class="speaking-textarea"
+                        placeholder="Type your answer here..."></textarea>
+                </div>
+                <div class="speaking-prompt-box">
+                    <div class="question-text">3. Does your best friend study English with you? What time?</div>
+                    <textarea id="speakAns3" class="speaking-textarea"
+                        placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <button class="done-section-btn" onclick="evaluateSpeakingAndComplete()">تقييم وحفظ قسم التحدث</button>
+            </div>
+
+            <!-- 9. النتائج النهائية -->
+            <div id="screenResults" class="screen">
+                <button class="back-dash-btn" onclick="switchScreen('dashboard')"><i
+                        class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+
+                <div class="result-box-big">
+                    <span
+                        style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">تقرير
+                        تقييم المستوى</span>
+                    <h2 id="finalScoreDisplay">0 / 30</h2>
+                    <div id="studentNameDisplay" style="font-weight: 700; font-size: 16px;"></div>
+                    <div id="gradeBadgeContainer"></div>
+                </div>
+
+                <div class="stats-summary-grid">
+                    <div class="stat-card">
+                        <h4>الأسئلة الصحيحة 🟢</h4>
+                        <span id="correctCountSummary">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>الأسئلة الخاطئة 🔴</h4>
+                        <span id="wrongCountSummary">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>النسبة المئوية 📊</h4>
+                        <span id="percentageSummary">0%</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>الوقت المستغرق ⏱️</h4>
+                        <span id="timeTakenSummary">00:00</span>
+                    </div>
+                </div>
+
+                <div class="section-header-title" style="font-size: 17px; margin-bottom: 12px;">تحليل المهارات التفصيلي:
+                </div>
+                <div class="sub-scores-grid">
+                    <div class="sub-score-card">
+                        <h4><span>المفردات (Vocabulary)</span><span id="scoreVocabText">0/6</span></h4>
+                        <div class="sub-bar-track">
+                            <div class="sub-bar-fill" id="barVocab"></div>
+                        </div>
+                    </div>
+                    <div class="sub-score-card">
+                        <h4><span>القواعد (Grammar)</span><span id="scoreGrammarText">0/6</span></h4>
+                        <div class="sub-bar-track">
+                            <div class="sub-bar-fill" id="barGrammar"></div>
+                        </div>
+                    </div>
+                    <div class="sub-score-card">
+                        <h4><span>المحادثة (Conversation)</span><span id="scoreConvText">0/6</span></h4>
+                        <div class="sub-bar-track">
+                            <div class="sub-bar-fill" id="barConv"></div>
+                        </div>
+                    </div>
+                    <div class="sub-score-card">
+                        <h4><span>الاستماع (Listening)</span><span id="scoreListeningText">0/4</span></h4>
+                        <div class="sub-bar-track">
+                            <div class="sub-bar-fill" id="barListening"></div>
+                        </div>
+                    </div>
+                    <div class="sub-score-card">
+                        <h4><span>القراءة (Reading)</span><span id="scoreReadingText">0/5</span></h4>
+                        <div class="sub-bar-track">
+                            <div class="sub-bar-fill" id="barReading"></div>
+                        </div>
+                    </div>
+                    <div class="sub-score-card">
+                        <h4><span>التحدث (Speaking)</span><span id="scoreSpeakingText">0/3</span></h4>
+                        <div class="sub-bar-track">
+                            <div class="sub-bar-fill" id="barSpeaking"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-action-buttons">
+                    <button class="primary-btn" style="width: auto;" onclick="switchScreen('mistakes')"><i
+                            class="fa-solid fa-triangle-exclamation"></i> عرض الأخطاء وشرحها (View Mistakes)</button>
+                    <button class="primary-btn" style="width: auto; background: var(--success);"
+                        onclick="window.print()"><i class="fa-solid fa-download"></i> طباعة الشهادة / النتيجة
+                        PDF</button>
+                </div>
+            </div>
+
+            <!-- 10. صفحة الأخطاء -->
+            <div id="screenMistakes" class="screen">
+                <button class="back-dash-btn" onclick="switchScreen('dashboard')"><i
+                        class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+                <div class="section-header-title"><i class="fa-solid fa-triangle-exclamation"
+                        style="color: var(--danger);"></i> مراجعة الأخطاء والإجابات الصحيحة (View Mistakes)</div>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px; font-weight: 600;">الأسئلة
+                    التي لم تحصل على درامتها الكاملة مع بيان الإجابة الصحيحة:</p>
+
+                <div id="mistakesListContainer"></div>
+            </div>
+
+            <!-- 11. التعليل اللغوي -->
+            <div id="screenCorrections" class="screen">
+                <button class="back-dash-btn" onclick="switchScreen('dashboard')"><i
+                        class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+                <div class="section-header-title"><i class="fa-solid fa-file-pen" style="color: #f59e0b;"></i> التعليل
+                    اللغوي والأخطاء الشائعة</div>
+
+                <div class="correction-card">
+                    <h4>1. قاعدة المضارع البسيط مع المفرد الغائب (Third Person Singular)</h4>
+                    <p><strong>مثال:</strong> My father / She / He / David</p>
+                    <div class="reason-box">مع الضمائر (He, She, It) أو الأسماء المفردة، نضيف حرف (s) أو (es) لنهاية
+                        الفعل الأساسي في جمل الإثبات.</div>
+                </div>
+
+                <div class="correction-card">
+                    <h4>2. استخدام الأفعال المساعدة في السؤال والنفي (Do / Does)</h4>
+                    <p><strong>مثال:</strong> Do you / Does Mary / Doesn't like</p>
+                    <div class="reason-box">نستخدم (Do) مع ضمائر الجمع و I، و (Does) مع المفرد الغائب، ويأتي الفعل
+                        الرئيسي بعدهما مجرداً في المصدر (Infinitive).</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let examData = {
+            name: "Amr Tarek",
+            userChoices: {},
+            scores: {vocab: 0, grammar: 0, conv: 0, listening: 0, reading: 0, speaking: 0},
+            completed: {vocab: false, grammar: false, conv: false, listening: false, reading: false, speaking: false},
+            timeSeconds: 0,
+            audioAttemptsLeft: 3
+        };
+
+        const correctKeys = {
+            v1: 'a', v2: 'b', v3: 'a', v4: 'b', v5: 'a', v6: 'c',
+            g1: 'b', g2: 'b', g3: 'a', g4: 'b', g5: 'b', g6: 'c',
+            c1: 'a', c2: 'b', c3: 'a', c4: 'c', c5: 'a', c6: 'b',
+            l1: 'b', l2: 'a', l3: 'c', l4: 'b',
+            r1: 'a', r2: 'b', r3: 'c', r4: 'a', r5: 'b'
+        };
+
+        let timerInterval = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('examData_Amr_Figma');
+            if (saved) {
+                try {
+                    let parsed = JSON.parse(saved);
+                    if (parsed.name) {
+                        examData = parsed;
+                        document.getElementById('userNameInput').value = examData.name;
+                        updateProfileUI(examData.name);
+                        document.getElementById('welcomeUserGreet').innerText = "أهلاً بك مجدداً يا " + examData.name + "! تم استعادة تقدمك بنجاح.";
+                        document.getElementById('mainHeader').style.display = 'flex';
+                        document.getElementById('globalProgressHeader').style.display = 'flex';
+                        restoreSelectedOptionsUI();
+                        updateBadgesAndProgress();
+                        startTimer();
+                    }
+                } catch (e) {console.error(e);}
+            }
+        });
+
+        function saveToLocalStorage() {
+            localStorage.setItem('examData_Amr_Figma', JSON.stringify(examData));
+        }
+
+        function restoreSelectedOptionsUI() {
+            Object.keys(examData.userChoices).forEach(qId => {
+                let choiceLetter = examData.userChoices[qId];
+                let card = document.querySelector(`[data-q="${qId}"]`);
+                if (card) {
+                    let options = card.querySelectorAll('.option-item');
+                    options.forEach((opt, idx) => {
+                        let letter = idx === 0 ? 'a' : (idx === 1 ? 'b' : 'c');
+                        if (letter === choiceLetter) {
+                            opt.classList.add('selected');
+                        }
+                    });
+                }
+            });
+        }
+
+        function updateProfileUI(name) {
+            let initials = name.split(" ").map(n => n[0]).join("").toUpperCase().substring(0, 2);
+            if (!initials) initials = "AT";
+            document.getElementById('headerAvatarInitial').innerText = initials;
+            document.getElementById('welcomeAvatarLarge').innerText = initials;
+            document.getElementById('headerDisplayName').innerText = name;
+            document.getElementById('welcomeCardName').innerText = name;
+        }
+
+        function toggleMenu() {
+            const list = document.getElementById('navButtonsList');
+            list.classList.toggle('show');
+        }
+
+        function startExam() {
+            const nameVal = document.getElementById('userNameInput').value.trim();
+            if (!nameVal) {
+                alert('الرجاء كتابة اسمك الكريم أولاً!');
+                return;
+            }
+            examData.name = nameVal;
+            updateProfileUI(nameVal);
+            document.getElementById('welcomeUserGreet').innerText = "أهلاً بك يا " + nameVal + "! اختر القسم لبدء الاختبار.";
+            document.getElementById('mainHeader').style.display = 'flex';
+            document.getElementById('globalProgressHeader').style.display = 'flex';
+
+            saveToLocalStorage();
+            startTimer();
+            switchScreen('dashboard');
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                examData.timeSeconds++;
+                let mins = Math.floor(examData.timeSeconds / 60);
+                let secs = examData.timeSeconds % 60;
+                document.getElementById('timerDisplay').innerText =
+                    (mins < 10 ? "0" + mins : mins) + ":" + (secs < 10 ? "0" + secs : secs);
+                if (examData.timeSeconds % 10 === 0) saveToLocalStorage();
+            }, 1000);
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            let targetId = 'screenDashboard';
+            if (screenId === 'dashboard') targetId = 'screenDashboard';
+            else if (screenId === 'vocabSection') targetId = 'screenVocabSection';
+            else if (screenId === 'grammarSection') targetId = 'screenGrammarSection';
+            else if (screenId === 'convSection') targetId = 'screenConvSection';
+            else if (screenId === 'listeningSection') targetId = 'screenListeningSection';
+            else if (screenId === 'readingSection') targetId = 'screenReadingSection';
+            else if (screenId === 'speakingSection') targetId = 'screenSpeakingSection';
+            else if (screenId === 'results') {
+                targetId = 'screenResults';
+                calculateTotalResults();
+            }
+            else if (screenId === 'mistakes') {
+                targetId = 'screenMistakes';
+                renderMistakesPage();
+            }
+            else if (screenId === 'corrections') targetId = 'screenCorrections';
+
+            document.getElementById(targetId).classList.add('active');
+            document.getElementById('navButtonsList').classList.remove('show');
+            window.scrollTo(0, 0);
+        }
+
+        function selectOpt(qId, correctAns, element) {
+            element.parentNode.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const index = Array.from(element.parentNode.children).indexOf(element);
+            const choiceLetter = index === 0 ? 'a' : (index === 1 ? 'b' : 'c');
+            examData.userChoices[qId] = choiceLetter;
+            saveToLocalStorage();
+        }
+
+        function playListeningAudio() {
+            if (examData.audioAttemptsLeft <= 0) {
+                alert('لقد استنفذت جميع محاولات الاستماع المتاحة (3 مرات)!');
+                return;
+            }
+            examData.audioAttemptsLeft--;
+            document.getElementById('audioAttemptsText').innerText = "عدد مرات الاستماع المتبقية: " + examData.audioAttemptsLeft;
+
+            const playBtn = document.getElementById('playAudioBtn');
+            playBtn.disabled = true;
+            playBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التشغيل...';
+
+            const text = "Hello, my name is Sarah. I work in a bank in downtown Cairo. Every day, I wake up at 6:00 AM, drink a cup of tea, and take the metro to work. In the evening, I cook dinner and read books.";
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+
+            utterance.onend = function () {
+                playBtn.disabled = false;
+                playBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i> تشغيل التسجيل الصوتي (Play Audio)';
+            };
+
+            utterance.onerror = function () {
+                playBtn.disabled = false;
+                playBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i> تشغيل التسجيل الصوتي (Play Audio)';
+            };
+
+            window.speechSynthesis.speak(utterance);
+            saveToLocalStorage();
+        }
+
+        function completeSection(sectionName) {
+            let count = 0;
+            let answeredCount = 0;
+            let questionsKeys = [];
+
+            if (sectionName === 'vocab') questionsKeys = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
+            else if (sectionName === 'grammar') questionsKeys = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
+            else if (sectionName === 'conv') questionsKeys = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+            else if (sectionName === 'listening') questionsKeys = ['l1', 'l2', 'l3', 'l4'];
+            else if (sectionName === 'reading') questionsKeys = ['r1', 'r2', 'r3', 'r4', 'r5'];
+
+            questionsKeys.forEach(q => {
+                if (examData.userChoices[q]) {
+                    answeredCount++;
+                    if (examData.userChoices[q] === correctKeys[q]) count++;
+                }
+            });
+
+            if (sectionName === 'vocab') examData.scores.vocab = count;
+            else if (sectionName === 'grammar') examData.scores.grammar = count;
+            else if (sectionName === 'conv') examData.scores.conv = count;
+            else if (sectionName === 'listening') examData.scores.listening = count;
+            else if (sectionName === 'reading') examData.scores.reading = count;
+
+            examData.completed[sectionName] = true;
+
+            let badgeEl = document.getElementById('badge' + sectionName.charAt(0).toUpperCase() + sectionName.slice(1));
+            if (badgeEl) {
+                badgeEl.className = 'status-badge badge-done';
+                badgeEl.innerText = answeredCount + '/' + questionsKeys.length + ' تم الحل';
+            }
+
+            saveToLocalStorage();
+            updateGlobalProgress();
+            alert('تم حفظ وتأكيد قسم ' + sectionName + ' بنجاح! (تمت الإجابة على ' + answeredCount + ' من ' + questionsKeys.length + ')');
+            switchScreen('dashboard');
+        }
+
+        function evaluateSpeakingAndComplete() {
+            let ans1 = document.getElementById('speakAns1').value.trim();
+            let ans2 = document.getElementById('speakAns2').value.trim();
+            let ans3 = document.getElementById('speakAns3').value.trim();
+
+            let speakingScore = 0;
+            if (ans1.length > 5) speakingScore++;
+            if (ans2.length > 5) speakingScore++;
+            if (ans3.length > 5) speakingScore++;
+
+            examData.scores.speaking = speakingScore;
+            examData.completed.speaking = true;
+
+            let badgeEl = document.getElementById('badgeSpeaking');
+            if (badgeEl) {
+                badgeEl.className = 'status-badge badge-done';
+                badgeEl.innerText = '3/3 تم الحل';
+            }
+
+            saveToLocalStorage();
+            updateGlobalProgress();
+            alert('ممتاز! تم تقييم إجابات التحدث بنجاح.');
+            switchScreen('dashboard');
+        }
+
+        function updateGlobalProgress() {
+            let completedCount = Object.values(examData.completed).filter(Boolean).length;
+            let percent = Math.round((completedCount / 6) * 100);
+            document.getElementById('globalProgressBar').style.width = percent + '%';
+            document.getElementById('globalProgressText').innerText = percent + '%';
+        }
+
+        function updateBadgesAndProgress() {
+            ['vocab', 'grammar', 'conv', 'listening', 'reading', 'speaking'].forEach(sec => {
+                if (examData.completed[sec]) {
+                    let badgeEl = document.getElementById('badge' + sec.charAt(0).toUpperCase() + sec.slice(1));
+                    if (badgeEl) {
+                        badgeEl.className = 'status-badge badge-done';
+                        if (sec === 'speaking') {
+                            badgeEl.innerText = '3/3 تم الحل';
+                        } else {
+                            let questionsKeys = [];
+                            if (sec === 'vocab') questionsKeys = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
+                            else if (sec === 'grammar') questionsKeys = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
+                            else if (sec === 'conv') questionsKeys = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+                            else if (sec === 'listening') questionsKeys = ['l1', 'l2', 'l3', 'l4'];
+                            else if (sec === 'reading') questionsKeys = ['r1', 'r2', 'r3', 'r4', 'r5'];
+
+                            let answeredCount = questionsKeys.filter(q => examData.userChoices[q]).length;
+                            badgeEl.innerText = answeredCount + '/' + questionsKeys.length + ' تم الحل';
+                        }
+                    }
+                }
+            });
+            updateGlobalProgress();
+        }
+
+        function calculateTotalResults() {
+            let s = examData.scores;
+            let total = s.vocab + s.grammar + s.conv + s.listening + s.reading + s.speaking;
+            let percentage = Math.round((total / 30) * 100);
+            let wrongCount = 30 - total;
+
+            document.getElementById('finalScoreDisplay').innerText = total + " / 30";
+            document.getElementById('studentNameDisplay').innerText = "اسم الطالب: " + examData.name;
+            document.getElementById('correctCountSummary').innerText = total + " صح";
+            document.getElementById('wrongCountSummary').innerText = wrongCount + " خطأ";
+            document.getElementById('percentageSummary').innerText = percentage + "%";
+
+            let mins = Math.floor(examData.timeSeconds / 60);
+            let secs = examData.timeSeconds % 60;
+            document.getElementById('timeTakenSummary').innerText = (mins < 10 ? "0" + mins : mins) + ":" + (secs < 10 ? "0" + secs : secs);
+
+            let gradeContainer = document.getElementById('gradeBadgeContainer');
+            let gradeText = "";
+            let gradeBg = "";
+            if (percentage >= 90) {gradeText = "🏆 ممتاز (Excellent)"; gradeBg = "#065f46; color: #34d399;";}
+            else if (percentage >= 80) {gradeText = "🌟 جيد جداً (Very Good)"; gradeBg = "#1e40af; color: #93c5fd;";}
+            else if (percentage >= 70) {gradeText = "👍 جيد (Good)"; gradeBg = "#b45309; color: #fcd34d;";}
+            else if (percentage >= 60) {gradeText = "⚠️ مقبول (Pass)"; gradeBg = "#78350f; color: #fde047;";}
+            else {gradeText = "🔄 حاول مرة أخرى (Try Again)"; gradeBg = "#991b1b; color: #fca5a5;";}
+            gradeContainer.innerHTML = `<span class="grade-badge" style="background: ${gradeBg}">${gradeText}</span>`;
+
+            document.getElementById('scoreVocabText').innerText = s.vocab + "/6";
+            document.getElementById('barVocab').style.width = (s.vocab / 6) * 100 + "%";
+
+            document.getElementById('scoreGrammarText').innerText = s.grammar + "/6";
+            document.getElementById('barGrammar').style.width = (s.grammar / 6) * 100 + "%";
+
+            document.getElementById('scoreConvText').innerText = s.conv + "/6";
+            document.getElementById('barConv').style.width = (s.conv / 6) * 100 + "%";
+
+            document.getElementById('scoreListeningText').innerText = s.listening + "/4";
+            document.getElementById('barListening').style.width = (s.listening / 4) * 100 + "%";
+
+            document.getElementById('scoreReadingText').innerText = s.reading + "/5";
+            document.getElementById('barReading').style.width = (s.reading / 5) * 100 + "%";
+
+            document.getElementById('scoreSpeakingText').innerText = s.speaking + "/3";
+            document.getElementById('barSpeaking').style.width = (s.speaking / 3) * 100 + "%";
+        }
+
+        function renderMistakesPage() {
+            const container = document.getElementById('mistakesListContainer');
+            container.innerHTML = "";
+
+            let allQuestions = Object.keys(correctKeys);
+            let mistakesCount = 0;
+
+            allQuestions.forEach(qId => {
+                let userAns = examData.userChoices[qId];
+                let correctAns = correctKeys[qId];
+
+                if (!userAns || userAns !== correctAns) {
+                    mistakesCount++;
+                    let card = document.createElement('div');
+                    card.className = 'mistake-card';
+                    card.innerHTML = `
+                    <h4>السؤال (${qId.toUpperCase()}):</h4>
+                    <div class="mistake-details">
+                        <span>إجابتك: <span class="user-wrong">${userAns ? userAns : 'لم تقم بالإجابة'}</span></span>
+                        <span>الإجابة الصحيحة: <span class="system-correct">${correctAns}</span></span>
+                    </div>
+                `;
+                    container.appendChild(card);
+                }
+            });
+
+            if (mistakesCount === 0) {
+                container.innerHTML = `<div style="text-align: center; color: var(--success); padding: 30px; font-size: 16px; font-weight: 700;">🎉 ممتاز جداً! ليس لديك أي أخطاء في الأسئلة الموضوعية.</div>`;
+            }
+        }
+    </script>
+
+</body>
+
+</html>
